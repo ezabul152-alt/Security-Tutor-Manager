@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-card text-center">
+    <h2>Request blocked</h2>
+    <p class="text-secondary" style="font-size:.9rem;">
+        Security check failed: the CSRF token is missing or invalid.
+        Please go back and try again.
+    </p>
+    <a href="{{ url_for('login') }}" class="btn btn-accent w-100">Back to sign in</a>
+</div>
+{% endblock %}

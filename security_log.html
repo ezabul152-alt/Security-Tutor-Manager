@@ -1,0 +1,44 @@
+{% extends "app_base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0 text-white">Security Log
+        <small class="text-secondary" style="font-size:.7rem;">
+            {{ 'All users (admin view)' if is_admin else 'Your activity only' }}
+        </small>
+    </h4>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-sm btn-outline-light">Back to dashboard</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="app-card stat"><span>Failed logins (24h)</span><strong>{{ stats.failed|int }}</strong></div></div>
+    <div class="col-md-4"><div class="app-card stat"><span>Account lockouts (24h)</span><strong>{{ stats.locked|int }}</strong></div></div>
+    <div class="col-md-4"><div class="app-card stat"><span>Suspicious inputs (24h)</span><strong>{{ stats.suspicious|int }}</strong></div></div>
+</div>
+
+{% set danger = ['LOGIN_FAILED','ACCOUNT_LOCKED','LOGIN_BLOCKED_LOCKED','OTP_FAILED','SUSPICIOUS_INPUT','RATE_LIMITED','NEW_DEVICE_LOGIN'] %}
+
+<div class="app-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr><th>Time</th><th>User</th><th>Event</th><th>IP</th><th>Browser</th></tr>
+            </thead>
+            <tbody>
+            {% for l in logs %}
+                <tr>
+                    <td style="white-space:nowrap;">{{ l.created_at }}</td>
+                    <td>{{ l.username or '-' }}</td>
+                    <td><span class="badge {{ 'badge-unpaid' if l.event in danger else 'badge-paid' }}">{{ l.event }}</span></td>
+                    <td>{{ l.ip_address or '-' }}</td>
+                    <td style="max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"
+                        title="{{ l.user_agent }}">{{ l.user_agent or '-' }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5" class="text-center text-secondary">No events yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

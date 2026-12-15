@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-card text-center">
+    <h2>Too many requests</h2>
+    <p class="text-secondary" style="font-size:.9rem;">
+        You are sending requests too quickly. Please wait a minute and try again.
+    </p>
+    <a href="{{ url_for('login') }}" class="btn btn-accent w-100">Back to sign in</a>
+</div>
+{% endblock %}

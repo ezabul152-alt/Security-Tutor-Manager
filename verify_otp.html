@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-card">
+    <h2>Two-Factor Verification</h2>
+    <p class="text-secondary" style="font-size:.9rem;">
+        Enter the 6-digit code we sent to your email. It expires in 5 minutes.
+    </p>
+    <form method="POST">
+         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-4">
+            <label class="form-label">Verification Code</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-shield-check"></i></span>
+                <input type="text" name="code" class="form-control" maxlength="6"
+                       inputmode="numeric" autocomplete="one-time-code"
+                       placeholder="123456" required autofocus>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-accent w-100">Verify</button>
+    </form>
+    <p class="text-center mt-3 mb-0" style="font-size:.9rem;">
+        <a href="{{ url_for('login') }}">Back to sign in</a>
+    </p>
+</div>
+{% endblock %}

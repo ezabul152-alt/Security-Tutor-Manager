@@ -1,0 +1,67 @@
+{% extends "app_base.html" %}
+{% block content %}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="app-card stat"><span>Total students</span><strong>{{ stats.total }}</strong></div>
+    </div>
+    <div class="col-md-4">
+        <div class="app-card stat"><span>Unpaid students</span><strong>{{ stats.unpaid_count|int }}</strong></div>
+    </div>
+    <div class="col-md-4">
+        <div class="app-card stat"><span>Total due</span><strong>Tk {{ stats.unpaid_amount }}</strong></div>
+    </div>
+</div>
+
+<div class="app-card">
+    <div class="d-flex flex-wrap gap-2 justify-content-between mb-3">
+        <form method="GET" class="d-flex gap-2" role="search">
+            <input type="text" name="q" value="{{ q }}" class="form-control"
+                   placeholder="Search name, class, subject..." maxlength="50">
+            <button class="btn btn-accent" type="submit"><i class="bi bi-search"></i></button>
+            {% if q %}<a href="{{ url_for('dashboard') }}" class="btn btn-outline-light">Clear</a>{% endif %}
+        </form>
+        <a href="{{ url_for('add_student') }}" class="btn btn-accent"><i class="bi bi-plus-lg"></i> Add student</a>
+    </div>
+
+    {% if students %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr><th>Name</th><th>Class</th><th>Subject</th><th>Phone</th><th>Fee (Tk)</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+            {% for s in students %}
+                <tr>
+                    <td>{{ s.name }}</td>
+                    <td>{{ s.class_level }}</td>
+                    <td>{{ s.subject }}</td>
+                    <td>{{ s.phone or '-' }}</td>
+                    <td>{{ s.monthly_fee }}</td>
+                    <td>
+                        <span class="badge {{ 'badge-paid' if s.fee_status == 'Paid' else 'badge-unpaid' }}">{{ s.fee_status }}</span>
+                    </td>
+                    <td class="text-end">
+                                    
+                        <form method="POST" action="{{ url_for('toggle_fee', student_id=s.id) }}" class="d-inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="btn btn-sm btn-outline-light" title="Toggle Paid/Unpaid"><i class="bi bi-arrow-repeat"></i></button>
+                        </form>
+                        <form method="POST" action="{{ url_for('delete_student', student_id=s.id) }}" class="d-inline"
+                              data-confirm="Delete this student?">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="text-secondary text-center my-4">
+            {% if q %}No students match "{{ q }}".{% else %}No students yet. Click "Add student" to begin.{% endif %}
+        </p>
+    {% endif %}
+</div>
+{% endblock %}

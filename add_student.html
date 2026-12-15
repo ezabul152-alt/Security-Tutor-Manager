@@ -1,0 +1,39 @@
+{% extends "app_base.html" %}
+{% block content %}
+<div class="auth-card" style="max-width: 560px; margin: 0 auto;">
+    <h2>Add student</h2>
+    <form method="POST">
+         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3">
+            <label class="form-label">Student name</label>
+            <input type="text" name="name" class="form-control" value="{{ form.get('name', '') }}" maxlength="100" required>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Class</label>
+                <select name="class_level" class="form-select" required>
+                    {% for c in class_levels %}
+                        <option value="{{ c }}" {{ 'selected' if form.get('class_level') == c }}>{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Subject</label>
+                <input type="text" name="subject" class="form-control" value="{{ form.get('subject', 'Math') }}" maxlength="50" required>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Phone (guardian)</label>
+            <input type="text" name="phone" class="form-control" value="{{ form.get('phone', '') }}" placeholder="01XXXXXXXXX">
+        </div>
+        <div class="mb-4">
+            <label class="form-label">Monthly fee (Tk)</label>
+            <input type="number" name="monthly_fee" class="form-control" value="{{ form.get('monthly_fee', '') }}" min="0" max="100000" step="1" required>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-accent flex-grow-1">Save student</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
