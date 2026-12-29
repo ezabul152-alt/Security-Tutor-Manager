@@ -1,0 +1,7 @@
+Flask
+mysql-connector-python
+bcrypt
+cryptography
+python-dotenv
+Flask-Limiter
+Flask-WTF
